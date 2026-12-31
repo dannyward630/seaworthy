@@ -91,11 +91,12 @@ Configure a project with `seaworthy.config.json`:
 
 ## Privacy
 
-Seaworthy reads your files locally and never sends code, findings or file names anywhere. Three things use the network, and all are optional:
+Seaworthy reads your files locally and never sends code. These network features are optional:
 
 - **The vulnerability check** (SW-X01) sends package names and versions (nothing else) to [osv.dev](https://osv.dev).
 - **The package-name check** (SW-X02) sends package names only (no versions) to the public npm registry, registry.npmjs.org, as `npm install` would. It skips your project's own workspace packages, packages from a private registry set in a `.npmrc` in the project that the scan reads, so not one your `.gitignore` or the `ignore` list in `seaworthy.config.json` excludes (`registry=` for all packages, or `@scope:registry=` for one scope), and dependencies whose version starts with `file:`, `link:`, `workspace:`, `portal:`, `git:`, `git+…:` (such as `git+ssh:`), `github:`, `gitlab:`, `bitbucket:`, `http:` or `https:`. Your user-level or global `.npmrc` isn't read, and any other entry in `dependencies` or `devDependencies`, such as a bare path (`../lib`) or GitHub shorthand (`user/repo`), is looked up by name. Other sections, such as `optionalDependencies` and `peerDependencies`, aren't looked up.
 - **A paid licence** is checked against the licence server at most once a day, sending the key and a machine name. The free version never does this.
+- **Alerts** send findings only when you enable `--notify` (Pro), and only to the Slack, webhook or email destinations you configure. Each listed finding includes its severity, title, file name, line number and rule ID. Alerts include a project or repository summary, the Seaworthy version and, when available, a fixed count and run link. See [alert formats](docs/cli.md#privacy) for details.
 
 `--offline` skips both dependency lookups.
 
