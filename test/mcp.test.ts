@@ -113,7 +113,7 @@ describe("MCP server", () => {
 
 describe("seaworthy mcp over stdio (the built CLI)", () => {
   const cli = resolve(__dirname, "../dist/cli.js");
-  it.skipIf(!existsSync(cli))("answers initialize and tools/list, with nothing else on stdout", async () => {
+  it("answers initialize and tools/list, with nothing else on stdout", async () => {
     const child = spawn(process.execPath, [cli, "mcp"], { cwd: work, stdio: ["pipe", "pipe", "pipe"] });
     let stdout = "";
     child.stdout.on("data", (d) => (stdout += d));
